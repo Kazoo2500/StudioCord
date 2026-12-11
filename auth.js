@@ -10,7 +10,7 @@ const CREATOR_ROLES = ["composer", "lyricist", "illustrator", "mv"];
 const VALID_ROLES = ["client", "artist", "composer", "lyricist", "illustrator", "mv", "admin"];
 
 const DEFAULT_COMPOSER_PROFILE = {
-  studioName: "Studio Portal",
+  studioName: "StudioCord",
   specialty: "Custom Beats, Game Scores & Mixing",
   turnaround: "5–7 business days",
   acceptingCommissions: true
