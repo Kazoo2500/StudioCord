@@ -95,7 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
   gate.hidden = true;
   main.hidden = false;
 
-  document.title = `${formatRoleLabel(activeRole)} Dashboard — Studio Portal`;
+  document.title = `${formatRoleLabel(activeRole)} Dashboard — StudioCord`;
   document.getElementById("studio-role-badge").textContent = meta.badge;
   document.getElementById("studio-description").textContent = meta.description;
   document.getElementById("studio-rate-label").textContent = meta.rateLabel;
