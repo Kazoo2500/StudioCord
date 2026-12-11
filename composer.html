@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Composer Dashboard — Studio Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="indigo">Indigo</button>
+        <button type="button" class="theme-btn" data-theme-choice="neon">Neon</button>
+        <button type="button" class="theme-btn" data-theme-choice="analog">Analog</button>
+      </div>
+      <div class="nav-left">
+        <a href="index.html" class="back-link">← Public Page</a>
+        <span class="brand">Studio Portal</span>
+        <a href="receiver.html" class="back-link">Full Queue</a>
+      </div>
+      <div id="account-bar" class="account-bar"></div>
+    </nav>
+
+    <!-- Shown if user is not logged in as a composer -->
+    <section id="composer-gate" class="form-card" hidden>
+      <h2>Composer Workspace</h2>
+      <p id="composer-gate-msg" class="tier-desc"></p>
+      <a href="login.html" class="tier-cta">Log In / Register as Composer</a>
+    </section>
+
+    <!-- Main Composer Dashboard -->
+    <main id="composer-dashboard" hidden>
+      <header class="dashboard-header">
+        <div>
+          <span class="tier-badge">Music Maker / Composer</span>
+          <h1 id="composer-welcome">Composer Studio</h1>
+          <p id="composer-subtitle">Manage your active commissions, studio availability, rates, and portfolio tracks.</p>
+        </div>
+        <div class="availability-pill-box">
+          <span id="availability-indicator" class="status-badge status-completed">Open for Commissions</span>
+        </div>
+      </header>
+
+      <!-- Studio KPI Stats -->
+      <section class="stats-grid" aria-label="Composer studio metrics">
+        <div class="stat-card">
+          <span class="stat-label">Active Commissions</span>
+          <strong id="comp-stat-active" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">New Briefs (Pending)</span>
+          <strong id="comp-stat-pending" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed Projects</span>
+          <strong id="comp-stat-completed" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Paid / Confirmed Projects</span>
+          <strong id="comp-stat-paid" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Studio Availability & Rates Settings -->
+      <section class="form-card composer-card" aria-labelledby="studio-settings-heading">
+        <h2 id="studio-settings-heading">Studio Availability & Rates</h2>
+        <form id="composer-studio-form" class="form-grid">
+          <div class="form-group">
+            <label for="studio-name-input">Studio / Composer Name</label>
+            <input id="studio-name-input" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studio-availability-select">Availability Status</label>
+            <select id="studio-availability-select">
+              <option value="true">Open for Commissions</option>
+              <option value="false">Waitlist / Paused</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="studio-specialty-input">Genres & Specialties</label>
+            <input id="studio-specialty-input" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studio-turnaround-input">Standard Turnaround</label>
+            <input id="studio-turnaround-input" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rate-beat-input">Custom Beat Rate ($)</label>
+            <input id="rate-beat-input" type="number" min="0" step="5" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rate-score-input">Full Score Starting Rate ($)</label>
+            <input id="rate-score-input" type="number" min="0" step="10" required />
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Update Studio Settings</button>
+            <span id="studio-settings-feedback" class="form-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Active Production Board (Pending & In-Progress Commissions) -->
+      <section class="composer-section" aria-labelledby="active-projects-heading">
+        <div class="section-header">
+          <h2 id="active-projects-heading">Active Production Board</h2>
+          <a href="receiver.html" class="ref-link">View All & Declined Requests →</a>
+        </div>
+        <div id="composer-projects-list" class="requests-list" aria-live="polite"></div>
+      </section>
+
+      <!-- Portfolio Track Manager -->
+      <section class="form-card composer-card" aria-labelledby="portfolio-manager-heading">
+        <h2 id="portfolio-manager-heading">Portfolio Track Showcase</h2>
+        <p class="tier-desc">Keep a list of your featured demos, BPMs, and reference links.</p>
+
+        <form id="portfolio-track-form" class="form-grid">
+          <div class="form-group">
+            <label for="track-title">Track Title</label>
+            <input id="track-title" type="text" placeholder="e.g., Midnight Signal" required />
+          </div>
+
+          <div class="form-group">
+            <label for="track-category">Category</label>
+            <select id="track-category">
+              <option value="Custom Beat">Custom Beat</option>
+              <option value="Full Score">Full Score</option>
+              <option value="Mix & Master">Mix & Master</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="track-meta">Genre & BPM</label>
+            <input id="track-meta" type="text" placeholder="e.g., 105 BPM • Synthwave" required />
+          </div>
+
+          <div class="form-group">
+            <label for="track-url">Audio / Stream Link</label>
+            <input id="track-url" type="text" placeholder="samples/neon-horizon.mp3 or https://..." required />
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Add Portfolio Track</button>
+          </div>
+        </form>
+
+        <div id="portfolio-tracks-list" class="portfolio-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="composer.js"></script>
+  <script src="extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

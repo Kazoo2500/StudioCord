@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Studio Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="indigo">Indigo</button>
+        <button type="button" class="theme-btn" data-theme-choice="neon">Neon</button>
+        <button type="button" class="theme-btn" data-theme-choice="analog">Analog</button>
+      </div>
+      <div class="nav-left">
+        <a href="index.html" class="back-link">← Main Page</a>
+        <span class="brand">Studio Portal</span>
+        <a href="receiver.html" class="back-link">Queue</a>
+      </div>
+      <div id="account-bar" class="account-bar"></div>
+    </nav>
+
+    <section id="admin-gate" class="form-card" hidden>
+      <h2>Administrator Access Required</h2>
+      <p id="admin-gate-msg" class="tier-desc"></p>
+      <a href="login.html" class="tier-cta">Log In / Create Admin Account</a>
+    </section>
+
+    <main id="admin-main" hidden>
+      <header class="dashboard-header">
+        <div>
+          <span class="tier-badge">Administrator</span>
+          <h1>Account Management</h1>
+          <p>Review registered accounts and delete user accounts when needed.</p>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Account statistics">
+        <div class="stat-card">
+          <span class="stat-label">Total Accounts</span>
+          <strong id="admin-stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Creators & Composers</span>
+          <strong id="admin-stat-creators" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Artists & Clients</span>
+          <strong id="admin-stat-members" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <label for="admin-role-filter">Filter Role:</label>
+          <select id="admin-role-filter">
+            <option value="all">All Roles</option>
+            <option value="admin">Administrator</option>
+            <option value="composer">Music Maker / Composer</option>
+            <option value="lyricist">Lyricist</option>
+            <option value="illustrator">Illustrator</option>
+            <option value="mv">MV (Music Video)</option>
+            <option value="artist">Submitting Artist</option>
+            <option value="client">Commission Client</option>
+          </select>
+        </div>
+        <span id="admin-feedback" class="form-feedback" aria-live="polite"></span>
+      </div>
+
+      <div id="admin-users-list" class="requests-list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+  <script src="extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

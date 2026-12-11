@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission Receiver — Studio Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="indigo">Indigo</button>
+        <button type="button" class="theme-btn" data-theme-choice="neon">Neon</button>
+        <button type="button" class="theme-btn" data-theme-choice="analog">Analog</button>
+      </div>
+      <div>
+        <a href="index.html" class="back-link">← Public Page</a>
+        <span class="brand" style="margin-left: 0.75rem;">Receiver Queue</span>
+      </div>
+      <div id="account-bar" class="account-bar"></div>
+    </nav>
+
+    <header>
+      <h1>Incoming Submissions & Commissions</h1>
+      <p>Review artist demos, manage custom beat & score briefs, and track project progress.</p>
+    </header>
+
+    <main>
+      <!-- Composer Account & Studio Profile -->
+      <section id="composer-profile-card" class="form-card composer-card" aria-labelledby="composer-heading">
+        <div class="composer-top">
+          <div>
+            <span class="tier-badge">Composer Account</span>
+            <h2 id="composer-heading">Composer Studio Settings</h2>
+            <p id="composer-account-summary" class="tier-desc"></p>
+          </div>
+        </div>
+
+        <form id="composer-profile-form" class="form-grid">
+          <div class="form-group">
+            <label for="comp-studio">Studio / Composer Brand Name</label>
+            <input id="comp-studio" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="comp-specialty">Primary Genres / Specialties</label>
+            <input id="comp-specialty" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="comp-turnaround">Standard Turnaround</label>
+            <input id="comp-turnaround" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="comp-status">Commission Availability</label>
+            <select id="comp-status">
+              <option value="true">Open for Commissions</option>
+              <option value="false">Waitlist / Paused</option>
+              <option value="false">Closed</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Save Composer Settings</button>
+            <span id="composer-save-msg" class="form-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Summary Stats -->
+      <section class="stats-grid" aria-label="Queue summary">
+        <div class="stat-card">
+          <span class="stat-label">Total Requests</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending Review</span>
+          <strong id="stat-pending" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">In Progress</span>
+          <strong id="stat-active" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="stat-done" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Filters & Actions -->
+      <section class="toolbar" aria-label="Filter requests">
+        <div class="filter-group">
+          <label for="filter-type">Type:</label>
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="submission">Demo / Track Submission</option>
+            <option value="custom-beat">Custom Beat / Loop</option>
+            <option value="full-score">Full Score & Exclusive</option>
+            <option value="mix-master">Mixing / Mastering</option>
+          </select>
+
+          <label for="filter-status">Status:</label>
+          <select id="filter-status">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+
+        <button type="button" id="reset-samples-btn" class="link-btn">Load Sample Requests</button>
+      </section>
+
+      <!-- Requests List -->
+      <section id="requests-list" class="requests-list" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="receiver.js"></script>
+  <script src="extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

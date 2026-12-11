@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Studio — Studio Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="indigo">Indigo</button>
+        <button type="button" class="theme-btn" data-theme-choice="neon">Neon</button>
+        <button type="button" class="theme-btn" data-theme-choice="analog">Analog</button>
+      </div>
+      <div class="nav-left">
+        <a href="index.html" class="back-link">← Public Page</a>
+        <span class="brand">Studio Portal</span>
+        <a href="receiver.html" class="back-link">Submissions Queue</a>
+      </div>
+      <div id="account-bar" class="account-bar"></div>
+    </nav>
+
+    <section id="studio-gate" class="form-card" hidden>
+      <h2>Creator Studio Access</h2>
+      <p id="studio-gate-msg" class="tier-desc"></p>
+      <a href="login.html" class="tier-cta">Log In / Create Creator Account</a>
+    </section>
+
+    <main id="studio-main" hidden>
+      <header class="dashboard-header">
+        <div>
+          <span id="studio-role-badge" class="tier-badge">Creator Role</span>
+          <h1 id="studio-heading">Creator Studio</h1>
+          <p id="studio-description"></p>
+        </div>
+        <div class="availability-pill-box">
+          <span id="studio-availability-badge" class="status-badge status-completed">Open for Projects</span>
+        </div>
+      </header>
+
+      <!-- Role KPIs -->
+      <section class="stats-grid" aria-label="Studio metrics">
+        <div class="stat-card">
+          <span class="stat-label">Active Projects</span>
+          <strong id="kpi-active" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <strong id="kpi-done" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Starting Rate</span>
+          <strong id="kpi-rate" class="stat-value">$0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Showcase Items</span>
+          <strong id="kpi-showcase" class="stat-value">0</strong>
+        </div>
+      </section>
+
+      <!-- Studio Availability & Rate Settings -->
+      <section class="form-card composer-card" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Studio Settings & Rates</h2>
+        <form id="studio-settings-form" class="form-grid">
+          <div class="form-group">
+            <label for="studio-brand">Studio / Creator Brand Name</label>
+            <input id="studio-brand" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studio-availability">Availability</label>
+            <select id="studio-availability">
+              <option value="true">Open for Commissions</option>
+              <option value="false">Waitlist / Paused</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="studio-specialty">Focus / Specialties</label>
+            <input id="studio-specialty" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label for="studio-turnaround">Typical Turnaround</label>
+            <input id="studio-turnaround" type="text" required />
+          </div>
+
+          <div class="form-group full">
+            <label id="studio-rate-label" for="studio-rate">Starting Rate ($)</label>
+            <input id="studio-rate" type="number" min="0" step="5" required />
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Save Studio Settings</button>
+            <span id="studio-settings-msg" class="form-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Role Project / Brief Board -->
+      <section class="form-card composer-card" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Active Project Board</h2>
+        <form id="project-add-form" class="form-grid">
+          <div class="form-group">
+            <label for="proj-title">Project / Track / Release Title</label>
+            <input id="proj-title" type="text" placeholder="e.g., Midnight Neon (Single)" required />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-client">Artist / Client Name</label>
+            <input id="proj-client" type="text" placeholder="e.g., Nova Drift" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="proj-notes">Scope, Concept, Lyrics, Art Direction, or Cut Notes</label>
+            <textarea id="proj-notes" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Add Project to Board</button>
+          </div>
+        </form>
+
+        <div id="projects-board-list" class="requests-list" style="margin-top: 1.5rem;"></div>
+      </section>
+
+      <!-- Role Showcase / Portfolio Items -->
+      <section class="form-card composer-card" aria-labelledby="showcase-heading">
+        <h2 id="showcase-heading">Portfolio & Works Showcase</h2>
+        <form id="showcase-add-form" class="form-grid">
+          <div class="form-group">
+            <label id="showcase-title-label" for="showcase-title">Title</label>
+            <input id="showcase-title" type="text" required />
+          </div>
+
+          <div class="form-group">
+            <label id="showcase-detail-label" for="showcase-detail">Details / Format</label>
+            <input id="showcase-detail" type="text" required />
+          </div>
+
+          <div class="form-group full">
+            <label id="showcase-link-label" for="showcase-link">Preview / Portfolio Link</label>
+            <input id="showcase-link" type="text" placeholder="https://..." />
+          </div>
+
+          <div class="form-group full">
+            <button type="submit">Add to Showcase</button>
+          </div>
+        </form>
+
+        <div id="showcase-items-list" class="portfolio-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="creator-studio.js"></script>
+  <script src="extra.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

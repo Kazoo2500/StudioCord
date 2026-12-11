@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Submissions & Commissions</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div class="container">
+    <!-- Top Account Navigation Bar -->
+    <nav class="top-nav">
+      <span class="brand">Studio Portal</span>
+      <div id="account-bar" class="account-bar"></div>
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button type="button" class="theme-btn active" data-theme-choice="indigo">Indigo</button>
+        <button type="button" class="theme-btn" data-theme-choice="neon">Neon</button>
+        <button type="button" class="theme-btn" data-theme-choice="analog">Analog</button>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Music Submissions & Commissions</h1>
+      <p>Submit demos for playlist or label review, or book a custom beat, loop, or full composition.</p>
+    </header>
+
+    <main>
+      <!-- Commission Pricing Tiers -->
+      <section class="pricing-section" aria-labelledby="tiers-heading">
+        <h2 id="tiers-heading">Commission Tiers</h2>
+        <div class="tier-grid">
+          <article class="tier-card">
+            <div>
+              <h3>Demo / Track Submission</h3>
+              <p class="price">Free <span>/ review</span></p>
+              <p class="tier-desc">Submit an original track or demo for feedback, collaboration, or feature consideration.</p>
+              <ul class="tier-features">
+                <li>Streaming or Drive link review</li>
+                <li>Response within 5–7 days</li>
+                <li>Optional written mix feedback</li>
+              </ul>
+            </div>
+            <a class="tier-cta" href="#request-form">Submit a Track</a>
+          </article>
+
+          <article class="tier-card featured">
+            <div>
+              <span class="tier-badge">Most Popular</span>
+              <h3>Custom Beat / Loop</h3>
+              <p class="price">$120 <span>/ track</span></p>
+              <p class="tier-desc">Tailored instrumental produced to your reference tracks, tempo, and mood.</p>
+              <ul class="tier-features">
+                <li>Up to 3 minutes, WAV + MP3</li>
+                <li>2 rounds of revisions included</li>
+                <li>5–7 business day delivery</li>
+                <li>Non-exclusive commercial license</li>
+              </ul>
+            </div>
+            <a class="tier-cta" href="#request-form">Book Custom Beat</a>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <h3>Full Score & Exclusive Rights</h3>
+              <p class="price">$300+ <span>/ project</span></p>
+              <p class="tier-desc">Full arrangement, multi-track stems, and buyout rights for games, videos, or releases.</p>
+              <ul class="tier-features">
+                <li>Full track + isolated stems</li>
+                <li>4 rounds of revisions</li>
+                <li>Priority turnaround</li>
+                <li>Exclusive commercial buyout</li>
+              </ul>
+            </div>
+            <a class="tier-cta" href="#request-form">Request Full Score</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Submission & Commission Brief Form -->
+      <section id="request-form" class="form-card" aria-labelledby="brief-heading">
+        <h2 id="brief-heading">Submit a Brief or Track</h2>
+        <!-- Replace ACTION_URL with your form handler endpoint -->
+        <form id="commission-form" action="javascript:void(0)" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Name / Artist Name</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="tier">Tier or Request Type</label>
+              <select id="tier" name="tier" required>
+                <option value="">Choose a tier...</option>
+                <option value="submission">Demo / Track Submission (Free)</option>
+                <option value="custom-beat">Custom Beat / Loop ($120)</option>
+                <option value="full-score">Full Score & Exclusive ($300+)</option>
+                <option value="mix-master">Mixing / Mastering Inquiry</option>
+              </select>
+            </div>
+            
+            <div class="form-group" id="creator-assign-group">
+              <label for="assigned-creator">Preferred Creator (Optional)</label>
+              <select id="assigned-creator" name="assignedCreator">
+                <option value="">Any Available Studio Creator</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="genre">Genre / Mood / BPM</label>
+              <input id="genre" name="genre" type="text" placeholder="e.g., Ambient synth, 95 BPM" />
+            </div>
+
+            <div class="form-group full">
+              <label for="link">Reference or Demo Link (Drive, SoundCloud, Dropbox)</label>
+              <input id="link" name="reference_link" type="url" placeholder="https://" />
+            </div>
+
+            <div class="form-group full">
+              <label for="notes">Project Brief, Deadline & Rights Needed</label>
+              <textarea id="notes" name="notes" rows="5" placeholder="Describe the vibe, target length, deadline, and where the music will be used..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit">Send Submission / Brief</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Account & Session Script -->
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="extra.js"></script>
+</body>
+</html>
